@@ -1,0 +1,1 @@
+sap.ui.define(["COM/ZSCWM_PI_RECO_POST/controller/piDocList.controller"],function(t){"use strict";QUnit.module("piDocList Controller");QUnit.test("I should test the piDocList controller",function(o){var i=new t;i.onInit();o.ok(i)})});

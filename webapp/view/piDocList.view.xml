@@ -1,0 +1,76 @@
+<mvc:View controllerName="COM.ZSCWM_PI_RECO_POST.controller.piDocList" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+	xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:smartFilterBar="sap.ui.comp.smartfilterbar" xmlns:sv="sap.ui.comp.smartvariants"
+	xmlns:smartTable="sap.ui.comp.smarttable">
+	<!--	<Page id="piDocList.page1" title="{i18n>title}" showNavButton="true" navButtonPress="onNavBack">
+		<smartFilterBar:SmartFilterBar id="smartFilterBar" entitySet="PiDocSet">
+			<smartFilterBar:controlConfiguration>
+				<smartFilterBar:ControlConfiguration visibleInAdvancedArea="true" preventInitialDataFetchInValueHelpDialog="false"></smartFilterBar:ControlConfiguration>
+			</smartFilterBar:controlConfiguration>
+		</smartFilterBar:SmartFilterBar>
+		<smartTable:SmartTable id="smartTable_ResponsiveTable" smartFilterId="smartFilterBar" editable="false" entitySet="PiDocSet"
+			useVariantManagement="true" fitContainer="true" height="auto" header="Open Documents" showRowCount="true"
+			useExportToExcel="false" enableAutoBinding="true" useTablePersonalisation="true" ignoreFromPersonalisation="Guid_Doc,Zkey"  demandPopin="true"
+			class="sapUiResponsiveMargin sapUiForceWidthAuto">
+			<Table id="piDocList.pidocs" growing="true" mode="MultiSelect" growingThreshold="20"
+				growingScrollToLoad="true">
+				<items>
+					<ColumnListItem></ColumnListItem>
+				</items>
+			</Table>
+			<smartTable:customToolbar>
+				<OverflowToolbar id="piDocList.toolbarPiDocs">
+					<ToolbarSpacer/>
+					<Button id="piDocList.Post" type="Transparent" press="onPostPress" visible="true" enabled="true" text="Post PhyInv Doc"/>
+				</OverflowToolbar>
+			</smartTable:customToolbar>
+		</smartTable:SmartTable>
+	</Page> -->
+<!--	<App id="app">
+		<pages>
+			<Page id="page2"> -->
+				<f:DynamicPage id="dynamicPageId">
+					<!-- DynamicPage Title -->
+					<f:title>
+						<f:DynamicPageTitle>
+							<f:heading>
+								<sv:SmartVariantManagement id="SVM01" persistencyKey="ZKey1" showShare="true" showExecuteOnSelection="true" entitySet="PiDocSet"/>
+							</f:heading>
+						</f:DynamicPageTitle>
+					</f:title>
+					<!-- DynamicPage Content -->
+					<f:header>
+						<f:DynamicPageHeader>
+							<f:content>
+								<smartFilterBar:SmartFilterBar id="smartFilterBar" persistencyKey="ZFilterBar" entitySet="PiDocSet" smartVariant="SVM01" useToolbar="false">
+									<smartFilterBar:controlConfiguration>
+										<smartFilterBar:ControlConfiguration visibleInAdvancedArea="true" preventInitialDataFetchInValueHelpDialog="false"></smartFilterBar:ControlConfiguration>
+									</smartFilterBar:controlConfiguration>
+								</smartFilterBar:SmartFilterBar>
+							</f:content>
+						</f:DynamicPageHeader>
+					</f:header>
+					<f:content>
+						<smartTable:SmartTable id="smartTable_ResponsiveTable" smartFilterId="smartFilterBar" editable="false" entitySet="PiDocSet"
+							useVariantManagement="true" fitContainer="true" height="auto" header="Open Documents" showRowCount="true" useExportToExcel="false"
+							enableAutoBinding="true" useTablePersonalisation="true" ignoreFromPersonalisation="Guid_Doc,Zkey" demandPopin="true"
+							class="sapUiResponsiveMargin sapUiForceWidthAuto" persistencyKey="zsmartTableKey1" smartVariant="SVM01">
+							<Table id="piDocList.pidocs" growing="true" mode="MultiSelect" growingThreshold="20" growingScrollToLoad="true">
+								<items>
+									<ColumnListItem></ColumnListItem>
+								</items>
+							</Table>
+							<smartTable:customToolbar>
+								<OverflowToolbar id="piDocList.toolbarPiDocs">
+									<ToolbarSpacer/>
+									<Button id="piDocList.Recount" type="Transparent" press="onRecountPress" visible="true" enabled="true" text="Recount PhyInv Doc"/>
+									<Button id="piDocList.Post" type="Transparent" press="onPostPress" visible="true" enabled="true" text="Post PhyInv Doc"/>
+								</OverflowToolbar>
+							</smartTable:customToolbar>
+						</smartTable:SmartTable>
+					</f:content>
+					<f:footer></f:footer>
+				</f:DynamicPage>
+		<!--	</Page>
+		</pages>
+	</App> -->
+</mvc:View>

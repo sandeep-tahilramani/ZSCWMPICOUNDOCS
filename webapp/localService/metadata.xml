@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="com.sap.vocabularies.UI.v1"/></edmx:Reference>
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="Org.OData.Core.V1"/></edmx:Reference>
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="Org.OData.Validation.V1"/></edmx:Reference>
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1"/></edmx:Reference>
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="com.sap.vocabularies.Common.v1"/></edmx:Reference>
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="Org.OData.Aggregation.V1"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZSCWM_PI_RECO_DOC_POST_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+			<EntityType Name="PiDoc" sap:content-version="1">
+				<Key><PropertyRef Name="Zkey"/><PropertyRef Name="Guid_Doc"/><PropertyRef Name="DocNumber"/><PropertyRef Name="Item_no"/><PropertyRef Name="Doc_Year"/></Key><Property Name="Zkey" Type="Edm.Int32" Nullable="false" sap:label="Key"/><Property Name="Guid_Doc" Type="Edm.Guid" Nullable="false" sap:label="GUID"/><Property Name="DocNumber" Type="Edm.String" Nullable="false" MaxLength="20" sap:sortable="true" sap:label="Phys. Inv. Doc."/><Property Name="Item_no" Type="Edm.Int32" Nullable="false" sap:label="Item"/><Property Name="Doc_Year" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Document Year"/><Property Name="Reason" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Reason"/><Property Name="CountUser" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="Counter"/><Property Name="CountDate" Type="Edm.DateTimeOffset" Nullable="false" Precision="7" sap:sortable="true" sap:label="Count Date"/><Property Name="Who" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Warehouse Order"/><Property Name="Matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Product"/><Property Name="Lgtyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Storage Type"/><Property Name="Lgpla" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Storage Bin"/><Property Name="Huident" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Handling Unit"/><Property Name="QuanBook" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:label="Book Quantity"/><Property Name="QuanCount" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:label="Counted Qty"/><Property Name="QuanDiff" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:label="Difference Qty"/><Property Name="Unit" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Base Unit" sap:semantics="unit-of-measure"/></EntityType>
+			<EntityType Name="ReturnParam" sap:content-version="1">
+				<Key><PropertyRef Name="MsgType"/></Key><Property Name="MsgType" Type="Edm.String" Nullable="false" MaxLength="1" sap:label="Message type"/><Property Name="Msg" Type="Edm.String" Nullable="false" MaxLength="220" sap:label="Message text"/></EntityType>
+			<EntityType Name="shLgnum" sap:content-version="1">
+				<Key><PropertyRef Name="Lgnum"/></Key><Property Name="Lgnum" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Warehouse No."/><Property Name="Lnumt" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description"/></EntityType>
+			<EntityType Name="usr05" sap:content-version="1">
+				<Key><PropertyRef Name="Mandt"/><PropertyRef Name="Bname"/><PropertyRef Name="Parid"/></Key><Property Name="Mandt" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Client"/><Property Name="Bname" Type="Edm.String" Nullable="false" MaxLength="12" sap:label="User"/><Property Name="Parid" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Parameter ID"/><Property Name="Parva" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Parameter value"/></EntityType>
+			<EntityType Name="piParams" sap:content-version="1">
+				<Key><PropertyRef Name="Lgnum"/><PropertyRef Name="Entitled"/></Key><Property Name="Lgnum" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Warehouse No."/><Property Name="Entitled" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Ent. to Dispose"/></EntityType>
+			<EntityType Name="shLgpla" sap:content-version="1">
+				<Key><PropertyRef Name="Lgtyp"/><PropertyRef Name="Lgber"/><PropertyRef Name="Lptyp"/><PropertyRef Name="Lgpla"/><PropertyRef Name="Kzler"/></Key><Property Name="Lgtyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Storage Type"/><Property Name="Lgber" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Storage Section"/><Property Name="Lptyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Stor. Bin Type"/><Property Name="Lgpla" Type="Edm.String" Nullable="false" MaxLength="18" sap:label="Storage Bin"/><Property Name="Kzler" Type="Edm.Boolean" Nullable="false" sap:label="Empty Indicator"/></EntityType>
+			<EntityType Name="shLgtyp" sap:content-version="1">
+				<Key><PropertyRef Name="Lgnum"/><PropertyRef Name="Lgtyp"/></Key><Property Name="Lgnum" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Warehouse No."/><Property Name="Lgtyp" Type="Edm.String" Nullable="false" MaxLength="4" sap:label="Storage Type"/><Property Name="Ltypt" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Description"/></EntityType>
+			<EntityType Name="shMatnr" sap:content-version="1">
+				<Key><PropertyRef Name="Matnr"/></Key><Property Name="Matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Product"/><Property Name="Maktx" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Product Desc."/></EntityType>
+			<EntityContainer Name="ZSCWM_PI_RECO_DOC_POST_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="PiDocSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.PiDoc" sap:content-version="1"/><EntitySet Name="ReturnParamSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.ReturnParam" sap:content-version="1"/><EntitySet Name="shLgnumSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.shLgnum" sap:content-version="1"/><EntitySet Name="usr05Set" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.usr05" sap:content-version="1"/><EntitySet Name="piParamsSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.piParams" sap:content-version="1"/><EntitySet Name="shLgplaSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.shLgpla" sap:content-version="1"/><EntitySet Name="shLgtypSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.shLgtyp" sap:content-version="1"/><EntitySet Name="shMatnrSet" EntityType="ZSCWM_PI_RECO_DOC_POST_SRV.shMatnr" sap:content-version="1"/>
+				<FunctionImport Name="PostPiDoc" ReturnType="ZSCWM_PI_RECO_DOC_POST_SRV.ReturnParam" EntitySet="ReturnParamSet" m:HttpMethod="POST"><Parameter Name="DocNumber" Type="Edm.String" Mode="In" MaxLength="20"/><Parameter Name="Item_No" Type="Edm.String" Mode="In" MaxLength="6"/><Parameter Name="Doc_Year" Type="Edm.String" Mode="In" MaxLength="4"/></FunctionImport>
+			</EntityContainer>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.PiDoc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.UI.v1.LineItem">
+					<Collection>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="DocNum"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="DocNumber"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Reason"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Reason"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Counter"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="CountUser"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="CountDate"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="CountDate"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="WH Order"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Who"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Product"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Matnr"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="St Type"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgtyp"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="St Bin"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgpla"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Handling Unit"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Huident"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Diff Qty"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="QuanDiff"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="UOM"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Unit"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Doc Year"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Doc_Year"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Book Qty"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="QuanBook"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Count Qty"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="QuanCount"/></Record>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.PiDoc" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.UI.v1.SelectionFields">
+					<Collection>
+						<PropertyPath>DocNumber</PropertyPath>
+						<PropertyPath>Lgpla</PropertyPath>
+						<PropertyPath>Lgtyp</PropertyPath>
+						<PropertyPath>Matnr</PropertyPath>
+						<PropertyPath>CountDate</PropertyPath>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.shLgpla" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.UI.v1.LineItem">
+					<Collection>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Storage Type"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgtyp"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Storage Section"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgber"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Bin Type"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lptyp"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Storage Bin"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgpla"/></Record>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.shLgtyp" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.UI.v1.LineItem">
+					<Collection>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Warehouse"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgnum"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Storage Type"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Lgtyp"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Text"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Ltypt"/></Record>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.shMatnr" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.UI.v1.LineItem">
+					<Collection>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Product"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Matnr"/></Record>
+						<Record Type="com.sap.vocabularies.UI.v1.DataField"><PropertyValue Property="Label" String="Description"/><PropertyValue Property="Criticality" EnumMember=""/><PropertyValue Property="CriticalityRepresentation" EnumMember=""/><PropertyValue Property="IconUrl" String=""/><PropertyValue Property="Value" Path="Maktx"/></Record>
+					</Collection>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.PiDoc/Matnr" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+					<Record Type="com.sap.vocabularies.Common.v1.ValueListType"><PropertyValue Property="Label" String="Product"/><PropertyValue Property="CollectionPath" String="shMatnrSet"/><PropertyValue Property="CollectionRoot" String=""/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterOut"><PropertyValue Property="ValueListProperty" String="Matnr"/><PropertyValue Property="LocalDataProperty" PropertyPath="Matnr"/></Record>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Maktx"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.PiDoc/Lgtyp" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+					<Record Type="com.sap.vocabularies.Common.v1.ValueListType"><PropertyValue Property="Label" String="Storage Type"/><PropertyValue Property="CollectionPath" String="shLgtypSet"/><PropertyValue Property="CollectionRoot" String=""/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterOut"><PropertyValue Property="ValueListProperty" String="Lgtyp"/><PropertyValue Property="LocalDataProperty" PropertyPath="Lgtyp"/></Record>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Ltypt"/></Record>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Lgnum"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZSCWM_PI_RECO_DOC_POST_SRV.PiDoc/Lgpla" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+					<Record Type="com.sap.vocabularies.Common.v1.ValueListType"><PropertyValue Property="Label" String="Storage Bin"/><PropertyValue Property="CollectionPath" String="shLgplaSet"/><PropertyValue Property="CollectionRoot" String=""/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterOut"><PropertyValue Property="ValueListProperty" String="Lgpla"/><PropertyValue Property="LocalDataProperty" PropertyPath="Lgpla"/></Record>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Lgtyp"/></Record>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Lgber"/></Record>
+								<Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Lptyp"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES300/sap/opu/odata/sap/ZSCWM_PI_RECO_DOC_POST_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES300/sap/opu/odata/sap/ZSCWM_PI_RECO_DOC_POST_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

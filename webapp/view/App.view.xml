@@ -1,0 +1,11 @@
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	controllerName="COM.ZSCWM_PI_RECO_POST.controller.App"
+	displayBlock="true"
+	xmlns="sap.m">
+
+	<App id="app" >
+
+
+   </App>
+</mvc:View>
